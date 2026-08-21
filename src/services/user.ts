@@ -9,6 +9,8 @@ export class UserService {
   private users: Map<string, User> = new Map();
 
   createUser(email: string, name: string): User {
+    console.log(`[UserService] Creating user: ${email}`);
+
     const id = crypto.randomUUID();
     const user: User = {
       id,
