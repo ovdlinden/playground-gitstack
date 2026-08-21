@@ -1,3 +1,5 @@
+import { validateEmail, validateName } from '../validation.js';
+
 export interface User {
   id: string;
   email: string;
@@ -10,6 +12,8 @@ export class UserService {
 
   createUser(email: string, name: string): User {
     console.log(`[UserService] Creating user: ${email}`);
+    validateEmail(email);
+    validateName(name);
 
     const id = crypto.randomUUID();
     const user: User = {
